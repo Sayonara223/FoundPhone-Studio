@@ -1011,6 +1011,8 @@ function AppContent({
             <Skin
               appId={app.id}
               owner={work.phone.owner}
+              ownerAvatar={work.phone.ownerAvatar}
+              ownerBio={work.phone.ownerBio}
               virtualTime={state.time}
               ui={state.ui?.[app.id]}
               onUi={creator ? undefined : onUi}

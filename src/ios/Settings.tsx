@@ -208,10 +208,14 @@ export function NativeSettings({
                 className="settings-account"
                 onClick={() => nav.push(work.phone.owner)}
               >
-                <span>{work.phone.owner.slice(0, 1)}</span>
+                {work.phone.ownerAvatar ? (
+                  <img className="settings-account-avatar" src={work.phone.ownerAvatar} alt="" />
+                ) : (
+                  <span>{work.phone.owner.slice(0, 1)}</span>
+                )}
                 <div>
                   <strong>{work.phone.owner}</strong>
-                  <small>Apple 账户、iCloud 与更多</small>
+                  <small>{work.phone.ownerBio ?? "Apple 账户、iCloud 与更多"}</small>
                 </div>
                 <ChevronRight size={17} />
               </button>
