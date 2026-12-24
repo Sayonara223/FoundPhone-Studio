@@ -106,9 +106,11 @@ export function Avatar({
 export function Media({
   item,
   className = "",
+  autoPlay = false,
 }: {
   item: Item;
   className?: string;
+  autoPlay?: boolean;
 }) {
   const src = safeMedia(item.media);
   return src ? (
@@ -117,7 +119,10 @@ export function Media({
     ) : item.kind === "video" ? (
       <video
         className={className}
-        controls
+        controls={!autoPlay}
+        autoPlay={autoPlay}
+        muted={autoPlay}
+        loop={autoPlay}
         playsInline
         src={src}
         onClick={(e) => e.stopPropagation()}

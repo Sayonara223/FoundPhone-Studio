@@ -951,8 +951,30 @@ function AppContent({
             {detail.time} · {detail.sender}
           </small>
           <h2>{detail.title}</h2>
-          {(detail.media || ["media", "social"].includes(app.engine)) && (
-            <Media item={detail} />
+          {app.id === "bilibili" &&
+          /^BV[0-9A-Za-z]{10}$/.test(String(detail.meta?.bvid ?? "")) ? (
+            <>
+              <iframe
+                className="bili-player"
+                title={detail.title}
+                src={`https://player.bilibili.com/player.html?bvid=${detail.meta.bvid}&page=1&autoplay=0`}
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+                sandbox="allow-scripts allow-same-origin allow-presentation"
+              />
+              <a
+                className="bili-open-link"
+                href={`https://www.bilibili.com/video/${detail.meta.bvid}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                在哔哩哔哩打开
+              </a>
+            </>
+          ) : (
+            (detail.media || ["media", "social"].includes(app.engine)) && (
+              <Media item={detail} />
+            )
           )}
           <RichText value={detail.richText} fallback={detail.body} />
           <dl className="item-metadata">
@@ -993,6 +1015,13 @@ function AppContent({
               onUi={creator ? undefined : onUi}
               name={name}
               items={shown}
+              latestPhoto={
+                app.id === "camera"
+                  ? work.data.photos?.find(
+                      (i) => creator || visible(i, state),
+                    )
+                  : undefined
+              }
               creator={creator}
               onRead={onRead}
               onItem={read}

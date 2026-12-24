@@ -301,16 +301,28 @@ export function YouTubeSkin(p: Props) {
   );
 }
 export function BilibiliSkin(p: Props) {
-  const { tab, setTab, q, setQ, items } = useContent(p, "首页");
+  const profile = p.items.find((i) => meta(i, "profile") === "true");
+  const { tab, setTab, q, setQ, items } = useContent(
+    p,
+    profile ? "主页" : "首页",
+  );
   const [category, setCategory] = useState("推荐");
+  const [followed, setFollowed] = useSkinState<boolean>(
+    p,
+    `followed-${profile?.sender ?? "bilibili"}`,
+    meta(profile, "followingState") === "已关注",
+  );
+  const videos = items.filter((i) => i.id !== profile?.id);
   const list =
     tab === "历史"
-      ? items.filter((i) => i.folder === "历史")
+      ? videos.filter((i) => i.folder === "历史")
       : tab === "动态"
-        ? items.filter((i) => i.folder === "动态")
-        : category === "推荐"
-          ? items
-          : items.filter((i) => i.folder === category);
+        ? videos.filter((i) => i.folder === "动态")
+        : profile
+          ? videos
+          : category === "推荐"
+            ? videos
+            : videos.filter((i) => i.folder === category);
   return (
     <div className="catalog-skin bilibili-ui">
       <Header p={p} />
@@ -318,18 +330,60 @@ export function BilibiliSkin(p: Props) {
         <Avatar name={p.owner ?? "我"} />
         <SearchBox value={q} set={setQ} />
       </div>
-      <div className="bili-categories">
-        {["推荐", "动画", "音乐", "生活"].map((c) => (
-          <button
-            key={c}
-            className={category === c ? "selected" : ""}
-            onClick={() => setCategory(c)}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
+      {!profile && (
+        <div className="bili-categories">
+          {["推荐", "动画", "音乐", "生活"].map((c) => (
+            <button
+              key={c}
+              className={category === c ? "selected" : ""}
+              onClick={() => setCategory(c)}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="catalog-scroll">
+        {profile && tab === "主页" && (
+          <section className="bili-profile">
+            <div className="bili-profile-banner" />
+            <div className="bili-profile-main">
+              <Avatar name={profile.sender} src={profile.avatar} />
+              <div className="bili-profile-stats">
+                <span>
+                  <strong>{meta(profile, "following", "—")}</strong>
+                  <small>关注</small>
+                </span>
+                <span>
+                  <strong>{meta(profile, "followers", "—")}</strong>
+                  <small>粉丝</small>
+                </span>
+                <span>
+                  <strong>{meta(profile, "likes", "—")}</strong>
+                  <small>获赞</small>
+                </span>
+              </div>
+            </div>
+            <h2>
+              {profile.sender}
+              {meta(profile, "level") && (
+                <em className="bili-level">{meta(profile, "level")}</em>
+              )}
+            </h2>
+            {profile.body && <p className="bili-sign">{profile.body}</p>}
+            <div className="bili-profile-actions">
+              <button
+                className={followed ? "bili-followed" : "bili-follow"}
+                aria-pressed={followed}
+                onClick={() => setFollowed(!followed)}
+              >
+                {followed ? "已关注" : "+ 关注"}
+              </button>
+              <button onClick={() => setTab("投稿")}>投稿 {videos.length}</button>
+            </div>
+            <h3 className="bili-section-title">投稿视频</h3>
+          </section>
+        )}
         <div className="bili-grid">
           {list.map((i) => (
             <button key={i.id} onClick={() => p.onItem(i)}>
@@ -342,17 +396,19 @@ export function BilibiliSkin(p: Props) {
                 </small>
               </div>
               <strong>{i.title}</strong>
-              <span>UP · {i.sender}</span>
+              <span>
+                {i.time?.slice(0, 10)} · UP · {i.sender}
+              </span>
             </button>
           ))}
         </div>
         <Empty items={list} />
       </div>
       <Tabs
-        tabs={["首页", "动态", "历史"]}
+        tabs={profile ? ["主页", "投稿", "动态"] : ["首页", "动态", "历史"]}
         value={tab}
         set={setTab}
-        icons={[<Home />, <MessageCircle />, <User />]}
+        icons={[<Home />, <Video />, <MessageCircle />]}
       />
     </div>
   );

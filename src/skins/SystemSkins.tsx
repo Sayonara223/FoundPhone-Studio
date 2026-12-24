@@ -243,7 +243,9 @@ export function PhotosSkin(p: Props) {
   );
 }
 export function CameraSkin(p: Props) {
-  const [mode, setMode] = useState("照片"),
+  const [mode, setMode] = useState(
+      p.items.some((i) => i.kind === "video") ? "视频" : "照片",
+    ),
     [index, setIndex] = useState(0);
   const frames = p.items.filter((i) =>
     mode === "视频" ? i.kind === "video" : i.kind !== "video",
@@ -257,7 +259,11 @@ export function CameraSkin(p: Props) {
         <span>{mode === "视频" ? "HD · 30" : "4:3"}</span>
       </div>
       <div className="camera-view">
-        {frame ? <Media item={frame} /> : <p>未设置取景画面</p>}
+        {frame ? (
+          <Media item={frame} autoPlay={frame.kind === "video"} />
+        ) : (
+          <p>未设置取景画面</p>
+        )}
         <div className="camera-grid" />
       </div>
       <div className="camera-mode">
@@ -276,11 +282,23 @@ export function CameraSkin(p: Props) {
       </div>
       <div className="camera-controls">
         <button
-          aria-label="查看上一画面"
-          disabled={!frames.length}
-          onClick={() => setIndex((i) => (i + 1) % frames.length)}
+          aria-label={p.latestPhoto ? "查看最近照片" : "查看上一画面"}
+          disabled={!p.latestPhoto && !frames.length}
+          onClick={() =>
+            p.latestPhoto
+              ? p.onItem(p.latestPhoto)
+              : setIndex((i) => (i + 1) % frames.length)
+          }
         >
-          <Image size={24} />
+          {p.latestPhoto && safeMedia(p.latestPhoto.media) ? (
+            <img
+              className="camera-latest-photo"
+              src={safeMedia(p.latestPhoto.media)}
+              alt={p.latestPhoto.title}
+            />
+          ) : (
+            <Image size={24} />
+          )}
         </button>
         <button
           className="camera-shutter"
