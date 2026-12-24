@@ -498,7 +498,11 @@ export function BilibiliSkin(p: Props) {
                   onClick={() => p.onItem(i)}
                 >
                   <span className="bili-ios-cover">
-                    <img src={i.media} alt="" />
+                    {i.media?.startsWith("data:video/") ? (
+                      <video src={i.media} muted playsInline preload="metadata" />
+                    ) : (
+                      <img src={i.media} alt="" />
+                    )}
                     <small>
                       <time>{meta(i, "duration")}</time>
                     </small>
@@ -540,13 +544,22 @@ export function BilibiliVideoDetail({
   return (
     <div className="phone-content bili-video-page">
       <div className="bili-video-player">
-        <iframe
-          title={item.title}
-          src={`https://player.bilibili.com/player.html?bvid=${bvid}&page=1&autoplay=0&danmaku=1&high_quality=1&as_wide=1`}
-          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
+        {item.media?.startsWith("data:video/") ? (
+          <video
+            src={item.media}
+            controls
+            playsInline
+            preload="metadata"
+          />
+        ) : (
+          <iframe
+            title={item.title}
+            src={`https://player.bilibili.com/player.html?bvid=${bvid}&page=1&autoplay=0&danmaku=1`}
+            allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        )}
       </div>
       <div className="bili-video-sheet">
         <div className="bili-video-tabs">
