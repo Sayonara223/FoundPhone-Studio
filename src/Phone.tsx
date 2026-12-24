@@ -25,6 +25,7 @@ import {
 import { AppArtwork, hasNativeArtwork } from "./AppArtwork";
 import { getFields } from "./fields";
 import { catalogSkins } from "./skins/catalog";
+import { BilibiliVideoDetail } from "./skins/MediaSkins";
 import "./skins/skins.css";
 import "./ios18.css";
 import "./device-system.css";
@@ -1033,7 +1034,11 @@ function AppContent({
           </Suspense>
         </div>
         {detail &&
-          (socialDetailApps.has(app.id) &&
+          (app.id === "bilibili" &&
+          /^BV[0-9A-Za-z]{10}$/.test(String(detail.meta?.bvid ?? "")) &&
+          (!detail.password || unlocks.includes(detail.id)) ? (
+            <BilibiliVideoDetail item={detail} back={back} />
+          ) : socialDetailApps.has(app.id) &&
           (!detail.password || unlocks.includes(detail.id)) ? (
             <SocialDetail
               app={app.id}

@@ -4245,3 +4245,78 @@
 .catalog-slot[hidden] {
   display: none;
 }
+
+/* Bilibili iOS profile */
+.bili-ios { background: #f6f7f8; color: #18191c; }
+.bili-ios-scroll { background: #f6f7f8; }
+.bili-ios-banner { position: relative; height: 118px; background: #f3d7e2; }
+.bili-ios-banner > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bili-ios-nav { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; }
+.bili-ios-nav button { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: rgba(0,0,0,.18); }
+.bili-ios-nav > span { display: flex; gap: 10px; }
+.bili-ios-profile { background: #fff; padding: 0 16px 14px; }
+.bili-ios-head { display: flex; align-items: flex-end; gap: 22px; }
+.bili-ios-avatar { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; margin-top: -30px; background: #eee; }
+.bili-ios-stats { flex: 1; display: flex; justify-content: space-around; padding-bottom: 8px; }
+.bili-ios-stats span { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.bili-ios-stats strong { font-size: 16px; font-weight: 600; }
+.bili-ios-stats small { font-size: 11px; color: #9499a0; }
+.bili-ios-profile h2 { margin: 9px 0 5px; font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.bili-ios-badge { color: #00aeec; fill: #00aeec; }
+.bili-ios-badge path:last-child { color: #fff; }
+.bili-ios-official { margin: 0; font-size: 12px; color: #61666d; display: flex; align-items: center; gap: 4px; }
+.bili-ios-official svg { color: #fb7299; }
+.bili-ios-uid { margin: 5px 0 0; font-size: 11px; color: #9499a0; }
+.bili-ios-actions { display: flex; gap: 10px; margin-top: 13px; }
+.bili-ios-actions button { flex: 1; height: 36px; border-radius: 18px; font-size: 14px; }
+.bili-ios-follow { background: #fb7299; color: #fff; }
+.bili-ios-followed { background: #f1f2f3; color: #9499a0; }
+.bili-ios-message { background: #fff; color: #fb7299; border: 1px solid #fb7299; }
+.bili-ios-tabs { display: flex; background: #fff; border-top: 1px solid #f1f2f3; padding: 0 8px; position: sticky; top: 0; z-index: 2; }
+.bili-ios-tabs button { flex: 1; height: 44px; font-size: 15px; color: #61666d; position: relative; }
+.bili-ios-tabs button small { font-size: 10px; color: #9499a0; margin-left: 3px; }
+.bili-ios-tabs .selected { color: #18191c; font-weight: 600; }
+.bili-ios-tabs .selected::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 22px; height: 3px; border-radius: 2px; background: #fb7299; transform: translateX(-50%); }
+.bili-ios-section { background: #fff; margin-top: 8px; padding: 14px 16px 16px; }
+.bili-ios-section-head { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0 0 12px; }
+.bili-ios-section-head strong { font-size: 16px; }
+.bili-ios-section-head span { font-size: 12px; color: #9499a0; display: flex; align-items: center; }
+.bili-ios-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; }
+.bili-ios-video { text-align: left; padding: 0; }
+.bili-ios-cover { position: relative; display: block; border-radius: 6px; overflow: hidden; aspect-ratio: 16/9; background: #000; }
+.bili-ios-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bili-ios-cover small { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 3px; padding: 14px 6px 5px; color: #fff; font-size: 10px; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+.bili-ios-cover em { font-style: normal; }
+.bili-ios-cover time { margin-left: auto; }
+.bili-ios-video-text { display: block; padding-top: 7px; }
+.bili-ios-video-text strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; line-height: 1.45; font-weight: 500; }
+.bili-ios-video-text small { display: block; margin-top: 4px; font-size: 11px; color: #9499a0; }
+.bili-ios-empty { text-align: center; color: #9499a0; font-size: 13px; padding: 42px 0; background: #fff; margin-top: 8px; }
+.bili-ios-bottom { flex-shrink: 0; display: flex; align-items: center; background: rgba(255,255,255,.97); border-top: 1px solid #e3e5e7; padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); }
+.bili-ios-bottom button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #61666d; font-size: 10px; }
+.bili-ios-bottom .selected { color: #fb7299; }
+.bili-ios-bottom .bili-ios-plus { flex: 0 0 46px; height: 32px; border-radius: 10px; background: #fb7299; color: #fff; display: grid; place-items: center; }
+
+/* Bilibili iOS video page */
+.bili-video-page { padding: 0 !important; background: #fff; }
+.bili-video-player { background: #000; }
+.bili-video-player iframe { width: 100%; aspect-ratio: 16/9; border: 0; display: block; background: #000; }
+.bili-danmaku-bar { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid #f1f2f3; }
+.bili-danmaku-bar span { flex: 1; height: 32px; border-radius: 16px; background: #f1f2f3; color: #9499a0; font-size: 12px; display: flex; align-items: center; padding: 0 12px; }
+.bili-danmaku-bar button { color: #fb7299; font-size: 13px; }
+.bili-video-body { padding: 13px 16px 22px; }
+.bili-video-body h2 { font-size: 17px; line-height: 1.5; margin: 0; }
+.bili-video-meta { margin: 8px 0 0; font-size: 11px; color: #9499a0; display: flex; gap: 12px; }
+.bili-video-desc { margin: 8px 0 0; font-size: 13px; color: #61666d; }
+.bili-up-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.bili-up-row img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.bili-up-row div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.bili-up-row strong { font-size: 14px; display: flex; align-items: center; gap: 4px; }
+.bili-up-row small { font-size: 11px; color: #9499a0; }
+.bili-up-follow { height: 30px; padding: 0 16px; border-radius: 15px; background: #f1f2f3; color: #9499a0; font-size: 13px; }
+.bili-video-actions { display: flex; justify-content: space-around; margin-top: 18px; padding-top: 14px; border-top: 1px solid #f1f2f3; }
+.bili-video-actions span { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #61666d; font-size: 11px; }
+.bili-comments { margin-top: 18px; padding-top: 14px; border-top: 8px solid #f6f7f8; }
+.bili-comments h3 { font-size: 15px; margin: 0 0 12px; }
+.bili-comments h3 small { color: #9499a0; font-weight: 400; }
+.bili-comment-input { height: 34px; border-radius: 17px; background: #f1f2f3; color: #9499a0; font-size: 12px; display: flex; align-items: center; padding: 0 13px; }

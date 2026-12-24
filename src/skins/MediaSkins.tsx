@@ -1,16 +1,24 @@
 import { AudioPlayer, useTrack } from "../audio";
 import { useSkinState } from "../skinState";
 import {
+  BadgeCheck,
   Bookmark,
+  CircleDollarSign,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Heart,
+  ThumbsUp,
   Home,
   MessageCircle,
+  MoreHorizontal,
   Music,
   Play,
   Plus,
   Search,
+  Share2,
+  Star,
   SkipForward,
   User,
   Users,
@@ -313,24 +321,22 @@ export function BilibiliSkin(p: Props) {
     meta(profile, "followingState") === "已关注",
   );
   const videos = items.filter((i) => i.id !== profile?.id);
-  const list =
-    tab === "历史"
-      ? videos.filter((i) => i.folder === "历史")
-      : tab === "动态"
-        ? videos.filter((i) => i.folder === "动态")
-        : profile
-          ? videos
+  if (!profile) {
+    const list =
+      tab === "历史"
+        ? videos.filter((i) => i.folder === "历史")
+        : tab === "动态"
+          ? videos.filter((i) => i.folder === "动态")
           : category === "推荐"
             ? videos
             : videos.filter((i) => i.folder === category);
-  return (
-    <div className="catalog-skin bilibili-ui">
-      <Header p={p} />
-      <div className="bili-search">
-        <Avatar name={p.owner ?? "我"} />
-        <SearchBox value={q} set={setQ} />
-      </div>
-      {!profile && (
+    return (
+      <div className="catalog-skin bilibili-ui">
+        <Header p={p} />
+        <div className="bili-search">
+          <Avatar name={p.owner ?? "我"} />
+          <SearchBox value={q} set={setQ} />
+        </div>
         <div className="bili-categories">
           {["推荐", "动画", "音乐", "生活"].map((c) => (
             <button
@@ -342,74 +348,242 @@ export function BilibiliSkin(p: Props) {
             </button>
           ))}
         </div>
-      )}
-      <div className="catalog-scroll">
-        {profile && tab === "主页" && (
-          <section className="bili-profile">
-            <div className="bili-profile-banner" />
-            <div className="bili-profile-main">
-              <Avatar name={profile.sender} src={profile.avatar} />
-              <div className="bili-profile-stats">
-                <span>
-                  <strong>{meta(profile, "following", "—")}</strong>
-                  <small>关注</small>
-                </span>
-                <span>
-                  <strong>{meta(profile, "followers", "—")}</strong>
-                  <small>粉丝</small>
-                </span>
-                <span>
-                  <strong>{meta(profile, "likes", "—")}</strong>
-                  <small>获赞</small>
-                </span>
-              </div>
-            </div>
-            <h2>
-              {profile.sender}
-              {meta(profile, "level") && (
-                <em className="bili-level">{meta(profile, "level")}</em>
-              )}
-            </h2>
-            {profile.body && <p className="bili-sign">{profile.body}</p>}
-            <div className="bili-profile-actions">
-              <button
-                className={followed ? "bili-followed" : "bili-follow"}
-                aria-pressed={followed}
-                onClick={() => setFollowed(!followed)}
-              >
-                {followed ? "已关注" : "+ 关注"}
+        <div className="catalog-scroll">
+          <div className="bili-grid">
+            {list.map((i) => (
+              <button key={i.id} onClick={() => p.onItem(i)}>
+                <div>
+                  <Media item={i} />
+                  <small>
+                    <Play size={10} />
+                    {meta(i, "views", "—")}
+                    <time>{meta(i, "duration")}</time>
+                  </small>
+                </div>
+                <strong>{i.title}</strong>
+                <span>UP · {i.sender}</span>
               </button>
-              <button onClick={() => setTab("投稿")}>投稿 {videos.length}</button>
-            </div>
-            <h3 className="bili-section-title">投稿视频</h3>
-          </section>
-        )}
-        <div className="bili-grid">
-          {list.map((i) => (
-            <button key={i.id} onClick={() => p.onItem(i)}>
-              <div>
-                <Media item={i} />
-                <small>
-                  <Play size={10} />
-                  {meta(i, "views", "—")}
-                  <time>{meta(i, "duration")}</time>
-                </small>
-              </div>
-              <strong>{i.title}</strong>
+            ))}
+          </div>
+          <Empty items={list} />
+        </div>
+        <Tabs
+          tabs={["首页", "动态", "历史"]}
+          value={tab}
+          set={setTab}
+          icons={[<Home />, <MessageCircle />, <User />]}
+        />
+      </div>
+    );
+  }
+  const shown = tab === "动态" ? [] : videos;
+  return (
+    <div className="catalog-skin bilibili-ui bili-ios">
+      <div className="catalog-scroll bili-ios-scroll">
+        <section className="bili-ios-banner">
+          {profile.media && <img src={profile.media} alt="" />}
+          <div className="bili-ios-nav">
+            <button aria-label="返回" onClick={p.onBack}>
+              <ChevronLeft size={26} />
+            </button>
+            <span>
+              <button aria-label="分享">
+                <Share2 size={21} />
+              </button>
+              <button aria-label="更多">
+                <MoreHorizontal size={24} />
+              </button>
+            </span>
+          </div>
+        </section>
+        <section className="bili-ios-profile">
+          <div className="bili-ios-head">
+            <img
+              className="bili-ios-avatar"
+              src={profile.avatar}
+              alt={profile.sender}
+            />
+            <div className="bili-ios-stats">
               <span>
-                {i.time?.slice(0, 10)} · UP · {i.sender}
+                <strong>{meta(profile, "following", "—")}</strong>
+                <small>关注</small>
               </span>
+              <span>
+                <strong>{meta(profile, "followers", "—")}</strong>
+                <small>粉丝</small>
+              </span>
+              <span>
+                <strong>{meta(profile, "likes", "—")}</strong>
+                <small>获赞</small>
+              </span>
+            </div>
+          </div>
+          <h2>
+            {profile.sender}
+            <BadgeCheck className="bili-ios-badge" size={17} />
+            <em className="bili-level">{meta(profile, "level")}</em>
+          </h2>
+          <p className="bili-ios-official">
+            <BadgeCheck size={13} /> {profile.body}
+          </p>
+          <p className="bili-ios-uid">UID：{meta(profile, "uid")}</p>
+          <div className="bili-ios-actions">
+            <button
+              className={followed ? "bili-ios-followed" : "bili-ios-follow"}
+              aria-pressed={followed}
+              onClick={() => setFollowed(!followed)}
+            >
+              {followed ? "已关注" : "+ 关注"}
+            </button>
+            <button className="bili-ios-message">发消息</button>
+          </div>
+        </section>
+        <nav className="bili-ios-tabs">
+          {["主页", "动态", "投稿", "收藏"].map((t) => (
+            <button
+              key={t}
+              className={tab === t ? "selected" : ""}
+              onClick={() => setTab(t)}
+            >
+              {t}
+              {t === "投稿" && <small>{videos.length}</small>}
             </button>
           ))}
-        </div>
-        <Empty items={list} />
+        </nav>
+        {tab !== "动态" && tab !== "收藏" ? (
+          <section className="bili-ios-section">
+            <button
+              className="bili-ios-section-head"
+              onClick={() => setTab("投稿")}
+            >
+              <strong>投稿视频</strong>
+              <span>
+                查看全部 <ChevronRight size={15} />
+              </span>
+            </button>
+            <div className="bili-ios-videos">
+              {shown.map((i) => (
+                <button
+                  key={i.id}
+                  className="bili-ios-video"
+                  onClick={() => p.onItem(i)}
+                >
+                  <span className="bili-ios-cover">
+                    <img src={i.media} alt="" />
+                    <small>
+                      <Play size={11} fill="currentColor" />
+                      {meta(i, "views")}
+                      <em>{meta(i, "danmaku")}弹幕</em>
+                      <time>{meta(i, "duration")}</time>
+                    </small>
+                  </span>
+                  <span className="bili-ios-video-text">
+                    <strong>{i.title}</strong>
+                    <small>{i.time?.slice(5, 10).replace("-", "-")}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <p className="bili-ios-empty">暂无内容</p>
+        )}
       </div>
-      <Tabs
-        tabs={profile ? ["主页", "投稿", "动态"] : ["首页", "动态", "历史"]}
-        value={tab}
-        set={setTab}
-        icons={[<Home />, <Video />, <MessageCircle />]}
-      />
+      <nav className="bili-ios-bottom">
+        <button>
+          <Home size={22} />
+          <small>首页</small>
+        </button>
+        <button>
+          <Compass size={22} />
+          <small>频道</small>
+        </button>
+        <button className="bili-ios-plus" aria-label="发布">
+          <Plus size={24} />
+        </button>
+        <button>
+          <MessageCircle size={22} />
+          <small>动态</small>
+        </button>
+        <button className="selected">
+          <User size={22} />
+          <small>我的</small>
+        </button>
+      </nav>
+    </div>
+  );
+}
+
+export function BilibiliVideoDetail({
+  item,
+  back,
+}: {
+  item: Item;
+  back: () => void;
+}) {
+  const bvid = String(item.meta?.bvid ?? "");
+  return (
+    <div className="phone-content bili-video-page">
+      <div className="bili-video-player">
+        <iframe
+          title={item.title}
+          src={`https://player.bilibili.com/player.html?bvid=${bvid}&page=1&autoplay=1&danmaku=1`}
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowFullScreen
+          sandbox="allow-scripts allow-same-origin allow-presentation"
+        />
+      </div>
+      <div className="bili-danmaku-bar">
+        <button aria-label="返回" onClick={back}>
+          <ChevronLeft size={22} />
+        </button>
+        <span>发个友善的弹幕见证当下</span>
+        <button>发送</button>
+      </div>
+      <div className="bili-video-body">
+        <h2>{item.title}</h2>
+        <p className="bili-video-meta">
+          <span>{meta(item, "views")}播放</span>
+          <span>{meta(item, "danmaku")}弹幕</span>
+          <span>{item.time?.slice(0, 16)}</span>
+        </p>
+        {item.body && <p className="bili-video-desc">{item.body}</p>}
+        <div className="bili-up-row">
+          <img src={item.avatar} alt={item.sender} />
+          <div>
+            <strong>
+              {item.sender}
+              <BadgeCheck className="bili-ios-badge" size={15} />
+            </strong>
+            <small>{meta(item, "followers")}粉丝</small>
+          </div>
+          <button className="bili-up-follow">已关注</button>
+        </div>
+        <div className="bili-video-actions">
+          <span>
+            <ThumbsUp size={22} />
+            {meta(item, "likes")}
+          </span>
+          <span>
+            <CircleDollarSign size={22} />
+            {meta(item, "coins")}
+          </span>
+          <span>
+            <Star size={22} />
+            {meta(item, "favorites")}
+          </span>
+          <span>
+            <Share2 size={22} />
+            {meta(item, "shares")}
+          </span>
+        </div>
+        <section className="bili-comments">
+          <h3>
+            评论 <small>{meta(item, "comments")}</small>
+          </h3>
+          <div className="bili-comment-input">说点什么吧…</div>
+        </section>
+      </div>
     </div>
   );
 }
